@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* =============================================
+   PALET WARNA: Warm Cream + Terracotta + Sage
+   ============================================= */
+:root {
+  /* Background & Surface */
+  --bg-main:        #f5efe6;       /* cream hangat */
+  --bg-surface:     #ede0d0;       /* cream lebih gelap */
+  --bg-card-back:   #c9a87c;       /* tan/kayu */
+  --bg-card-front:  #fdf6ec;       /* cream terang */
+  --bg-stat:        #e8d9c4;       /* cream medium */
+  --bg-board:       #e2cdb5;       /* cream board */
+
+  /* Accent */
+  --accent-primary: #a0522d;       /* sienna/terracotta */
+  --accent-hover:   #8b3a1a;       /* sienna gelap */
+  --accent-gold:    #c9973a;       /* emas hangat */
+  --accent-sage:    #6b7f5e;       /* sage green */
+  --accent-matched: #6b7f5e;       /* ring matched */
+
+  /* Text */
+  --text-main:      #3d2b1f;       /* cokelat tua */
+  --text-muted:     #7a5c44;       /* cokelat medium */
+  --text-light:     #f5efe6;       /* cream terang untuk bg gelap */
+
+  /* Shadow */
+  --shadow-card:    rgba(100, 60, 20, 0.18);
+  --shadow-board:   rgba(100, 60, 20, 0.15);
+
+  --background: var(--bg-main);
+  --foreground: var(--text-main);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Georgia', serif;
+}
+
+/* =============================================
+   LAYOUT UTAMA
+   ============================================= */
+.game-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%, #e8d5b8 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, #d4c0a0 0%, transparent 50%),
+    #f0e6d3;
+}
+
+/* =============================================
+   JUDUL
+   ============================================= */
+.title-text {
+  font-size: 3.2rem;
+  color: var(--accent-primary);
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.05em;
+  text-shadow: 2px 3px 10px rgba(160, 82, 45, 0.22);
+}
+
+/* Animasi float naik-turun untuk seluruh judul (teks + ikon) */
+.title-float {
+  animation: title-float 3s ease-in-out infinite;
+}
+
+@keyframes title-float {
+  0%   { transform: translateY(0px);   }
+  45%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px);   }
+}
+
+/* Ikon otak */
+.brain-icon {
+  font-size: 3rem;
+  color: var(--accent-gold);
+  filter:
+    drop-shadow(0 2px 6px rgba(201, 151, 58, 0.45))
+    drop-shadow(0 0 14px rgba(201, 151, 58, 0.2));
+  /* Ikon bergerak sedikit lebih jauh untuk efek depth */
+  animation: brain-float 3s ease-in-out infinite;
+}
+
+@keyframes brain-float {
+  0%   { transform: translateY(0px)   rotate(0deg);   }
+  45%  { transform: translateY(-14px) rotate(-4deg);  }
+  100% { transform: translateY(0px)   rotate(0deg);   }
+}
+
+/* =============================================
+   DIFFICULTY SELECTOR
+   ============================================= */
+.diff-btn {
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid var(--bg-card-back);
+  background: var(--bg-stat);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.diff-btn:hover {
+  background: var(--bg-card-back);
+  color: var(--text-main);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-card);
+}
+
+.diff-btn-active {
+  background: var(--accent-primary);
+  color: var(--text-light);
+  border-color: var(--accent-primary);
+  box-shadow: 0 4px 14px rgba(160, 82, 45, 0.35);
+}
+
+.diff-btn-active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--text-light);
+}
+
+/* =============================================
+   STAT CARDS (Timer, Percobaan, Ditemukan)
+   ============================================= */
+.stat-card {
+  background: var(--bg-stat);
+  border: 1.5px solid var(--bg-card-back);
+  border-radius: 14px;
+  padding: 0.55rem 1.2rem;
+  min-width: 90px;
+  text-align: center;
+  box-shadow: 0 2px 8px var(--shadow-card);
+  transition: box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 14px var(--shadow-card);
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.stat-icon {
+  color: var(--accent-primary);
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+  font-family: 'Georgia', serif;
+}
+
+/* =============================================
+   WIN MESSAGE
+   ============================================= */
+.win-message {
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  background: rgba(201, 151, 58, 0.15);
+  border: 1.5px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  animation: pulse-warm 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-warm {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.85; transform: scale(1.02); }
+}
+
+/* =============================================
+   TOMBOL RESET
+   ============================================= */
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 1.6rem;
+  background: var(--accent-primary);
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(160, 82, 45, 0.3);
+  transition: background 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+}
+
+.reset-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(160, 82, 45, 0.4);
+}
+
+.reset-btn:active {
+  transform: scale(0.97);
+}
+
+/* =============================================
+   BOARD CONTAINER
+   ============================================= */
+.board-container {
+  background: var(--bg-board);
+  border: 1.5px solid #c9a87c;
+  box-shadow: 0 8px 30px var(--shadow-board), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* =============================================
+   CARD — FLIP 3D ANIMATION (NEW)
+   ============================================= */
+.card-wrapper {
+  width: 80px;
+  height: 80px;
+  perspective: 900px;
+  /* Transisi wrapper untuk hover tilt */
+  transition: filter 0.3s ease;
+}
+
+/* Hover: warm glow + tilt diagonal ke kanan atas */
+.card-wrapper:not(.card-matched):hover {
+  filter: drop-shadow(0 0 10px rgba(201, 151, 58, 0.55));
+}
+
+.card-wrapper:not(.card-matched):hover .card-inner:not(.card-flipped) {
+  transform: rotate3d(1, -1, 0, 16deg) scale(1.08);
+}
+
+.card-matched {
+  opacity: 0.72;
+  filter: drop-shadow(0 0 6px rgba(107, 127, 94, 0.5));
+}
+
+/* Inner yang akan berputar — transisi baru: lebih lambat, elastic */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* Flip lebih dramatis: cubic-bezier dengan slight overshoot */
+  transition: transform 0.65s cubic-bezier(0.23, 1.35, 0.32, 1);
+}
+
+/* Flip sumbu Y tapi dari sudut sedikit miring (rotateX sedikit) untuk kesan perspektif */
+.card-flipped {
+  transform: rotateY(180deg) rotateX(4deg);
+}
+
+/* Sisi kartu */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+}
+
+/* Sisi belakang (tertutup) */
+.card-back {
+  background: linear-gradient(135deg, #b8895a 0%, #c9a87c 40%, #a0703d 100%);
+  box-shadow: 0 4px 14px var(--shadow-card);
+  /* Transisi smooth pada hover */
+  transition: transform 0.35s cubic-bezier(0.23, 1.35, 0.32, 1),
+              box-shadow 0.25s ease;
+  border: 2px solid #d4b896;
+}
+
+.card-back-icon {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 1.4rem;
+}
+
+/* Sisi depan (terbuka) */
+.card-front {
+  background: var(--bg-card-front);
+  border: 2px solid var(--bg-card-back);
+  box-shadow: 0 4px 14px var(--shadow-card);
+  transform: rotateY(180deg);
+  transition: box-shadow 0.2s;
+}
+
+.card-front-matched {
+  border-color: var(--accent-matched);
+  box-shadow: 0 0 0 2.5px var(--accent-matched), 0 4px 14px var(--shadow-card);
+}
+
+/* Animasi icon muncul saat kartu terbuka — spin masuk */
+.card-icon-wrapper {
+  animation: spin-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes spin-in {
+  0%   { transform: scale(0.2) rotate(-180deg); opacity: 0; }
+  70%  { transform: scale(1.15) rotate(8deg);   opacity: 1; }
+  100% { transform: scale(1) rotate(0deg);      opacity: 1; }
+}
